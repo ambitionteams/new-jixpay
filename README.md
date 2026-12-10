@@ -1,6 +1,6 @@
 # JixPay
 
-Software development and digital services platform. **Status: planning baseline; application not yet implemented.**
+Laravel application for digital services, customer accounts, unpaid orders, and sandbox payment checkout. See [cPanel deployment](DEPLOY.md). Run `php artisan test` for the local suite. Local and testing environments can load illustrative catalog data with `php artisan db:seed`. Production packages and seller policies are entered by the administrator.
 
 ## Target stack
 Laravel 12, PHP 8.2+, MySQL, Blade, responsive Midnight/Cobalt UI, cPanel deployment with document root set to public/.

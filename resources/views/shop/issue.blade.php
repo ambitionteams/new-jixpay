@@ -1,0 +1,4 @@
+@extends('shop.layout')
+@section('body')
+<h1>Orders & invoices</h1>@foreach($orders as $order)<p>#{{ $order->id }} · {{ $order->currency }} {{ number_format($order->total/100,2) }} · {{ $order->status }}</p>@endforeach {{ $orders->links() }}<h2>Issue invoice</h2><p>Enter the approved tax breakdown in the order currency’s minor units. Taxes are included in the order total.</p><form method="post" action="/admin/invoices">@csrf @foreach(['order_id'=>'Order ID','number'=>'Invoice number','seller'=>'Legal seller name','address'=>'Seller address','seller_gstin'=>'Registered seller GSTIN','sac'=>'Service accounting code','place'=>'Place of supply','cgst'=>'CGST amount','sgst'=>'SGST amount','igst'=>'IGST amount','basis'=>'Applicable tax rates and treatment'] as $field=>$label)<label>{{ $label }}<input name="{{ $field }}" @required($field!=='seller_gstin')></label>@endforeach<button>Issue invoice</button></form>
+@endsection

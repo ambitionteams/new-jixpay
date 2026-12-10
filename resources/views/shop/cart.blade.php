@@ -1,0 +1,5 @@
+@extends('shop.layout')
+@section('body')
+<h1>Your cart</h1>@forelse($plans as $plan)<article>{{ $plan->name }} · {{ $plan->period }} · {{ $currency }} {{ number_format($plan->$currency/100,2) }}<form method="post" action="/cart">@csrf<input type="hidden" name="plan" value="{{ $plan->id }}"><button name="action" value="remove">Remove</button></form></article>@empty<p>Your cart is empty. <a href="/">Explore services</a></p>@endforelse
+@if($plans->isNotEmpty())<h2>Total · {{ $currency }} {{ number_format($plans->sum($currency)/100,2) }}</h2>@auth<form method="post" action="/checkout">@csrf<fieldset><legend>Billing details</legend><label>Account type <select name="type"><option>personal</option><option>business</option></select></label><label>Billing name<input name="name" required></label><label>Billing address<textarea name="address" required></textarea></label><label>Country (2-letter code)<input maxlength="2" name="country" required></label><label>GSTIN (required for Indian businesses)<input name="gstin" maxlength="15"></label><button>Place unpaid order</button></fieldset></form>@else<a href="/login">Sign in to check out</a>@endauth @endif
+@endsection
