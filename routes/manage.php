@@ -3,10 +3,8 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Route;
 
-Gate::define('manage-store', fn ($user) => (bool) $user->admin);
 Route::middleware(['auth', 'can:manage-store'])->prefix('admin')->group(function () {
     Route::post('/hooks', function (Request $request) {
         foreach (array_filter($request->validate(['stripe_webhook_secret' => 'nullable|string|max:500', 'dodo_webhook_secret' => 'nullable|string|max:500'])) as $name => $value) {

@@ -1,4 +1,19 @@
 # cPanel installation
+## Updating an existing installation
+
+Open the cPanel Terminal in the Git checkout that contains `artisan`. Back up the database before applying migrations. Preserve the existing private `.env` and application key. Use the PHP CLI and Composer selected for this domain.
+
+```sh
+git pull --ff-only origin main &&
+composer install --no-dev --prefer-dist --optimize-autoloader &&
+php artisan optimize:clear &&
+php artisan migrate --force &&
+php artisan optimize
+```
+
+Check the deployed revision with `git rev-parse --short HEAD`. Open the domain's `/up`, catalog and cart. For a first installation, follow the steps below.
+
+## First installation
 Use PHP 8.2 or later with the Laravel extensions, PDO MySQL and Composer 2. Place the checkout outside public_html and set the domain document root to the checkout's public directory. Use HTTPS. Create a dedicated MySQL database and user in cPanel.
 
 ```sh

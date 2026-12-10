@@ -1,1 +1,43 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>@yield('title','Digital services') · JixPay</title><meta name="description" content="Explore software development, web engineering and SEO services from JixPay."><link rel="stylesheet" href="/shop.css"></head><body><header><a class="brand" href="/">JixPay</a><nav><a href="/">Services</a><a href="/cart">Cart ({{ count(session('cart',[])) }})</a><a href="{{ auth()->check()?'/account':'/login' }}">{{ auth()->check()?'Account':'Sign in' }}</a></nav><form method="post" action="/currency">@csrf<label>Currency <select name="currency">@foreach(['USD','INR','EUR'] as $unit)<option @selected(session('currency','USD')===$unit)>{{ $unit }}</option>@endforeach</select></label><button>Apply</button></form></header><main>@if($errors->any())<div role="alert">{{ $errors->first() }}</div>@endif @yield('body')</main><footer><span>JixPay</span><a href="/contact">Contact</a>@foreach(['privacy','terms','refunds'] as $page)<a href="/policies/{{ $page }}">{{ ucfirst($page) }}</a>@endforeach</footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@yield('title','Digital services') · JixPay</title>
+    <meta name="description" content="Explore software development, web engineering and SEO services from JixPay.">
+    <link rel="stylesheet" href="/shop.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+    <a class="brand" href="/">JixPay</a>
+    <nav aria-label="Main">
+        <a href="/">Services</a>
+        <a href="/cart">Cart ({{ count(session('cart', [])) }})</a>
+        <a href="{{ auth()->check() ? '/account' : '/login' }}">{{ auth()->check() ? 'Account' : 'Sign in' }}</a>
+    </nav>
+    <form class="currency" method="post" action="/currency">
+        @csrf
+        <label>Currency <select name="currency">
+            @foreach(['USD','INR','EUR'] as $unit)
+                <option @selected(session('currency','USD') === $unit)>{{ $unit }}</option>
+            @endforeach
+        </select></label>
+        <button>Apply</button>
+    </form>
+</header>
+<main id="content">
+    @if($errors->any())
+        <section role="alert"><strong>Please review these details</strong>
+            <ul>@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul>
+        </section>
+    @endif
+    @yield('body')
+</main>
+<footer><span>JixPay</span><a href="/contact">Contact</a>
+    @foreach(['privacy','terms','refunds'] as $page)
+        <a href="/policies/{{ $page }}">{{ ucfirst($page) }}</a>
+    @endforeach
+</footer>
+</body>
+</html>

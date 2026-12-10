@@ -23,18 +23,18 @@ class Store extends Controller
         Auth::login(User::create($data));
         $request->session()->regenerate();
 
-        return redirect('/account');
+        return redirect()->intended(session('cart') ? '/cart' : '/account');
     }
 
     public function login(Request $request)
     {
         $data = $request->validate(['email' => 'required|email', 'password' => 'required|string']);
         if (! Auth::attempt($data)) {
-            return back()->withErrors(['email' => 'Check your email and password.']);
+            return back()->withInput($request->only('email'))->withErrors(['email' => 'Check your email and password.']);
         }
         $request->session()->regenerate();
 
-        return redirect()->intended('/account');
+        return redirect()->intended(session('cart') ? '/cart' : '/account');
     }
 
     public function cart(Request $request)
