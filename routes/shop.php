@@ -7,8 +7,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => view('shop.home', ['plans' => DB::table('plans')->orderBy('id')->get()]));
-Route::get('/media/studio-desk.jpg', fn () => response()->file(resource_path('studio-desk.jpg'), ['Cache-Control' => 'public, max-age=86400']));
-Route::get('/brand/jixpay.svg', fn () => response()->view('shop.mark')->header('Content-Type', 'image/svg+xml'));
+Route::get('/media/studio-desk.jpg', fn () => response()->file(resource_path('studio-desk.jpg'), ['Cache-Control' => 'public, max-age=86400']))->withoutMiddleware('web');
+Route::get('/brand/jixpay.svg', fn () => response()->view('shop.mark')->header('Content-Type', 'image/svg+xml'))->withoutMiddleware('web');
 Route::get('/pricing', [Store::class, 'catalog']);
 Route::view('/services', 'shop.services');
 Route::view('/process', 'shop.process');
