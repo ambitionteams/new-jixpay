@@ -1,1 +1,0 @@
-<form method="post" action="/admin/hooks">@csrf<h2>Test webhook signing secrets</h2>@foreach(['stripe','dodo'] as $provider)<label>{{ ucfirst($provider) }}<input type="password" autocomplete="new-password" name="{{ $provider }}_webhook_secret"></label>@endforeach<button>Update signing secrets</button></form>

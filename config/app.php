@@ -16,6 +16,13 @@ return [
     'name' => env('APP_NAME', 'Laravel'),
 
     /*
+    | Secret URL segment of the administration area (e.g. https://site.com/jxs-control).
+    | Change it per installation with ADMIN_PATH in .env. Letters, numbers and dashes only.
+    */
+    'admin_path' => trim(env('ADMIN_PATH', 'jxs-control'), '/'),
+
+
+    /*
     |--------------------------------------------------------------------------
     | Application Environment
     |--------------------------------------------------------------------------

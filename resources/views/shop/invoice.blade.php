@@ -1,4 +1,0 @@
-@extends('shop.layout')
-@section('body')
-<h1>Invoice {{ $invoice->number }}</h1><p>{{ $invoice->created_at }} · Order #{{ $order->id }} · {{ $order->currency }}</p><article><h2>{{ $details->seller }}</h2><p>{{ $details->address }} · {{ $details->seller_gstin }}</p><h2>Bill to</h2>@foreach(json_decode($order->billing,true) as $value)<div>{{ $value }}</div>@endforeach<p>Place of supply · {{ $details->place }}</p><p>SAC {{ $details->sac }} · {{ $details->basis }}</p>@foreach(json_decode($order->items) as $item)<p>{{ $item->name }} · {{ $item->period }} · {{ number_format($item->amount/100,2) }}</p>@endforeach<p>Taxable value {{ number_format(($order->total-$details->cgst-$details->sgst-$details->igst)/100,2) }}</p>@foreach(['cgst','sgst','igst'] as $tax)<p>{{ strtoupper($tax) }} {{ number_format($details->$tax/100,2) }}</p>@endforeach<strong>Total {{ $order->currency }} {{ number_format($order->total/100,2) }}</strong></article>
-@endsection

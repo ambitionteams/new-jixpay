@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Middleware\EnsureActive;
+use App\Http\Middleware\EnsureAdmin;
+use App\Http\Middleware\SecurityHeaders;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -11,8 +14,13 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        $middleware->alias(['admin' => EnsureAdmin::class]);
+        $middleware->append(SecurityHeaders::class);
+        $middleware->appendToGroup('web', EnsureActive::class);
+        $middleware->validateCsrfTokens(except: ['webhooks/*']);
+        $middleware->redirectGuestsTo(fn ($request) => $request->is(admin_path(), admin_path().'/*') ? admin_url('login') : '/login');
+        $middleware->redirectUsersTo(fn ($request) => $request->user()?->is_admin ? admin_url() : '/dashboard');
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        $exceptions->dontFlash(['stripe_test_key','dodo_test_key','stripe_webhook_secret','dodo_webhook_secret']);
+        $exceptions->dontFlash(['password', 'password_confirmation', 'current_password', 'stripe_secret_key', 'stripe_webhook_secret', 'cashfree_secret_key', 'razorpay_key_secret', 'razorpay_webhook_secret', 'mail_password']);
     })->create();

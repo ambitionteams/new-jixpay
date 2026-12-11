@@ -1,0 +1,1 @@
+<div class="field"><label for="{{ $name }}">{{ $label }}</label><input id="{{ $name }}" name="{{ $name }}" type="{{ $type }}" @if ($type === 'number') step="0.01" min="0" @endif class="input" value="{{ $value }}" placeholder="{{ $placeholder }}">@if ($hint)<div class="hint">{{ $hint }}</div>@endif</div>
