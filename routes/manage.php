@@ -45,7 +45,7 @@ Route::middleware(['auth', 'can:manage-store'])->prefix('admin')->group(function
         return back();
     });
 });
-Route::get('/contact', fn () => view('shop.page', ['title' => 'Contact', 'body' => DB::table('settings')->where('name', 'support')->exists() ? Crypt::decryptString(DB::table('settings')->where('name', 'support')->value('value')) : 'support@thebridge.com']));
+Route::get('/contact', fn () => view('shop.contact', ['body' => DB::table('settings')->where('name', 'support')->exists() ? Crypt::decryptString(DB::table('settings')->where('name', 'support')->value('value')) : 'support@thebridge.com']));
 Route::get('/policies/{page}', function (string $page) {
     abort_unless(in_array($page, ['privacy', 'terms', 'refunds'], true), 404);
     $body = DB::table('settings')->where('name', $page)->value('value');

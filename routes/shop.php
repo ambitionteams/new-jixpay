@@ -6,7 +6,15 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', [Store::class, 'catalog']);
+Route::get('/', fn () => view('shop.home', ['plans' => DB::table('plans')->orderBy('id')->get()]));
+Route::get('/pricing', [Store::class, 'catalog']);
+Route::view('/services', 'shop.services');
+Route::view('/process', 'shop.process');
+Route::get('/services/{slug}', function (string $slug) {
+    $tracks = config('studio');
+    abort_unless(isset($tracks[$slug]), 404);
+    return view('shop.track', ['track' => $tracks[$slug]]);
+});
 Route::post('/currency', function (Request $request) {
     session($request->validate(['currency' => 'required|in:USD,INR,EUR']));
 

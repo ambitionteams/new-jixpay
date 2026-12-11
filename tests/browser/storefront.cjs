@@ -21,6 +21,12 @@ async function run(browser, width) {
     };
     await page.goto(base);
     await checkWidth(page);
+    for (const path of ['/services','/services/web','/services/software','/services/seo','/process','/pricing','/contact']) {
+        const response = await page.goto(base + path);
+        assert.equal(response.status(), 200);
+        await checkWidth(page);
+    }
+    await page.goto(base);
     await page.getByLabel('Currency').selectOption('INR');
     await click('button', 'Apply');
     await click('button', 'Add to cart');

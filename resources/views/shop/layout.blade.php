@@ -5,14 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title','Digital services') · JixPay</title>
     <meta name="description" content="Explore software development, web engineering and SEO services from JixPay.">
-    <link rel="stylesheet" href="/shop.css">
+    <link rel="stylesheet" href="/shop.css?v=studio2">
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header>
     <a class="brand" href="/">JixPay</a>
     <nav aria-label="Main">
-        <a href="/">Services</a>
+        <a href="/services">Services</a>
+        <a href="/process">Process</a>
+        <a href="/pricing">Pricing</a>
         <a href="/cart">Cart ({{ count(session('cart', [])) }})</a>
         <a href="{{ auth()->check() ? '/account' : '/login' }}">{{ auth()->check() ? 'Account' : 'Sign in' }}</a>
     </nav>
@@ -34,7 +36,7 @@
     @endif
     @yield('body')
 </main>
-<footer><span>JixPay</span><a href="/contact">Contact</a>
+<footer><span class="brand">JixPay</span><a href="/services">Services</a><a href="/pricing">Pricing</a><a href="/contact">Contact</a>
     @foreach(['privacy','terms','refunds'] as $page)
         <a href="/policies/{{ $page }}">{{ ucfirst($page) }}</a>
     @endforeach
