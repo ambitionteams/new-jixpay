@@ -132,3 +132,12 @@ form label { margin-bottom: .85rem; }
 @media(max-width:62rem) { .tiles { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:48rem) { .hero,.policy-layout,.product-buy { grid-template-columns:1fr; } }
 @media(max-width:32rem) { .tiles { grid-template-columns:1fr; } .photo figcaption { font-size:.65rem; } }
+@media(max-width:23rem) {
+    header { display:flex; flex-direction:column; align-items:stretch; gap:.35rem; }
+    header > .brand { align-self:flex-start; }
+    header nav { justify-content:space-between; margin:0; }
+    header .currency { display:grid; grid-template-columns:minmax(0,1fr) 5rem; gap:.75rem; align-items:center; }
+    .currency label { display:flex; justify-content:space-between; }
+    .currency select { flex:1; }
+    .currency button { width:100%; min-height:48px; }
+}
