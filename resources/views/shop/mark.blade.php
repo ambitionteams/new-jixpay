@@ -1,0 +1,1 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="34" height="34" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="12" fill="#324DE1"/><path d="M10 24.5c0 4.5 3.2 7 7.1 7 5 0 7.9-3 7.9-8.2V15h-5.8v8.3c0 2.1-.8 3.2-2.3 3.2-1.2 0-2.1-.8-2.3-2.5z" fill="white"/><path d="m19 9 11-3-3 7-8 2z" fill="#BDE969"/></svg>

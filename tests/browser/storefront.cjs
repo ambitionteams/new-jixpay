@@ -21,7 +21,7 @@ async function run(browser, width) {
     };
     await page.goto(base);
     await checkWidth(page);
-    for (const path of ['/services','/services/web','/services/software','/services/seo','/process','/pricing','/contact']) {
+    for (const path of ['/services','/services/web','/services/software','/services/seo','/services/wordpress','/services/crm','/services/hrms','/policies/delivery','/policies/cookies','/process','/pricing','/contact']) {
         const response = await page.goto(base + path);
         assert.equal(response.status(), 200);
         await checkWidth(page);

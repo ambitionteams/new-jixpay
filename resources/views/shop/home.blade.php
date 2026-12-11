@@ -1,13 +1,13 @@
 @extends('shop.layout')
-@section('title','Web, software & search')
+@section('title','Business software & digital services')
 @section('body')
 <section class="hero">
-    <div><p class="kicker">JixPay / Digital studio</p>
-        <h1>Build for the web.<br><em>Work smarter.</em></h1>
-        <p class="lead">Websites, business software and technical SEO. Choose a starting point, shape the scope and keep your service orders in one place.</p>
-        <div class="actions"><a class="primary" href="/services">Explore services ↗</a><a class="secondary" href="/process">How projects work →</a></div>
+    <div><p class="kicker">Software & digital services</p>
+        <h1>Build your website.<br><em>Run your business.</em></h1>
+        <p class="lead">Launch a WordPress site, improve search visibility or bring your sales and HR workflows into one place. Explore clear scopes and fixed-period plans.</p>
+        <div class="actions"><a class="primary" href="/pricing">Shop plans ↗</a><a class="secondary" href="/process">How projects work →</a></div>
     </div>
-    <div class="blueprint" aria-hidden="true"><div class="sheet back"></div><div class="sheet mid"></div><div class="sheet front"><i></i><i></i><i></i></div><span>FIG. A &nbsp; / &nbsp; SYSTEM LAYERS</span></div>
+    <figure class="photo"><img src="/media/studio-desk.jpg" width="1000" height="667" alt="A software workspace with a laptop displaying a sales pipeline"><figcaption>Studio workspace <span>Sales pipeline / CRM</span></figcaption></figure>
 </section>
 <section class="band"><p class="kicker">Capabilities</p><h2>Where would you like to start?</h2>@include('shop.tracks')</section>
 <section class="split band"><div><p class="kicker">Project brief</p><h2>Start with the problem.</h2></div><div><p>A good brief names the user, the task and the obstacle. A page that loses enquiries needs a different approach from a team that approves orders in a spreadsheet.</p><a href="/contact">Discuss your brief →</a></div></section>

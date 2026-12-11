@@ -7,13 +7,15 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => view('shop.home', ['plans' => DB::table('plans')->orderBy('id')->get()]));
+Route::get('/media/studio-desk.jpg', fn () => response()->file(resource_path('studio-desk.jpg'), ['Cache-Control' => 'public, max-age=86400']));
+Route::get('/brand/jixpay.svg', fn () => response()->view('shop.mark')->header('Content-Type', 'image/svg+xml'));
 Route::get('/pricing', [Store::class, 'catalog']);
 Route::view('/services', 'shop.services');
 Route::view('/process', 'shop.process');
 Route::get('/services/{slug}', function (string $slug) {
-    $tracks = config('studio');
+    $tracks = config('offers') + config('studio');
     abort_unless(isset($tracks[$slug]), 404);
-    return view('shop.track', ['track' => $tracks[$slug]]);
+    return view('shop.track', ['slug' => $slug, 'track' => $tracks[$slug], 'plan' => isset($tracks[$slug]['name']) ? DB::table('plans')->where('name', $tracks[$slug]['name'])->first() : null]);
 });
 Route::post('/currency', function (Request $request) {
     session($request->validate(['currency' => 'required|in:USD,INR,EUR']));
