@@ -16,7 +16,14 @@ async function run(browser, width) {
     page.on('pageerror', error => failures.push(error.message));
     page.on('response', response => { if (response.status() >= 500) failures.push(response.url()); });
     const click = async (role, name) => {
-        await Promise.all([page.waitForNavigation(), page.getByRole(role, { name, exact: true }).first().click()]);
+        const target = page.getByRole(role, { name, exact: true }).first();
+        const navigation = page.waitForEvent('framenavigated', {
+            predicate: frame => frame === page.mainFrame(), timeout: 30000,
+        }).catch(error => error);
+        await target.click({timeout:15000});
+        const frame = await navigation;
+        if (frame instanceof Error) throw new Error(name + ' did not navigate from ' + page.url());
+        await page.waitForLoadState('domcontentloaded');
         await checkWidth(page);
     };
     await page.goto(base);
