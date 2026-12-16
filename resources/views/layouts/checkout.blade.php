@@ -15,7 +15,9 @@
     <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet"></noscript>
     <link rel="stylesheet" href="{{ asset('css/site.css') }}?v={{ filemtime(public_path('css/site.css')) }}">
     <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -23,8 +25,8 @@
 <header class="ck-header">
     <div class="ck-container ck-header-row">
         <a href="{{ url('/') }}" class="brand" aria-label="{{ $siteName }} home">
-            <span class="brand-mark"><x-icon name="logo" /></span>
-            <span class="brand-text">{{ $siteName }}</span>
+            <x-brand-mark />
+            <span class="brand-text">{{ brand_name() }}<small>Software &amp; Services</small></span>
         </a>
         <ol class="ck-steps" aria-label="Checkout progress">
             @foreach ($steps as $key => [$label, $href])

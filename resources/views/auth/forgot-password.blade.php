@@ -3,7 +3,6 @@
 @section('noindex', '1')
 @section('content')
 <section class="auth">
-    @include('auth._art', ['eyebrow' => 'Account recovery', 'heading' => 'Forgot your password? It happens. Let’s get you back in.', 'points' => ['Enter your registered email address', 'Open the secure link we email you', 'Choose a new password — done']])
     <div class="auth-form">
         <div class="auth-card">
             <div class="card">

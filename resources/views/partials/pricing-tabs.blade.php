@@ -11,10 +11,14 @@
     </div>
     @foreach ($categories as $i => $cat)
         <div data-panel="{{ $cat->slug }}" @if ($i !== 0) hidden @endif>
-            <div class="plans" data-cycle="monthly">
-                @foreach ($cat->activePlans as $plan)
-                    @include('partials.plan-card', ['plan' => $plan, 'currency' => $currency])
-                @endforeach
+            <div class="plans-slider" data-slider>
+                <button type="button" class="slider-arrow prev" data-slide="-1" aria-label="Previous plans" hidden><x-icon name="arrow-left" /></button>
+                <div class="plans" data-cycle="monthly" data-slider-track>
+                    @foreach ($cat->activePlans as $plan)
+                        @include('partials.plan-card', ['plan' => $plan, 'currency' => $currency])
+                    @endforeach
+                </div>
+                <button type="button" class="slider-arrow next" data-slide="1" aria-label="More plans" hidden><x-icon name="arrow-right" /></button>
             </div>
         </div>
     @endforeach

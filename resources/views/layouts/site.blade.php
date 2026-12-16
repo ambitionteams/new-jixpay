@@ -27,7 +27,9 @@
     <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet"></noscript>
     <link rel="stylesheet" href="{{ asset('css/site.css') }}?v={{ filemtime(public_path('css/site.css')) }}">
     <script type="application/ld+json">{!! json_encode(array_filter([
         '@context' => 'https://schema.org',
@@ -64,8 +66,8 @@
 <header class="navbar">
     <div class="container">
         <a href="{{ url('/') }}" class="brand" aria-label="{{ $siteName }} home">
-            <span class="brand-mark"><x-icon name="logo" /></span>
-            <span>{{ $siteName }}<small>Software &amp; Services</small></span>
+            <x-brand-mark />
+            <span class="brand-text">{{ brand_name() }}<small>Software &amp; Services</small></span>
         </a>
         <a href="{{ url('/cart') }}" class="cart-link cart-mobile" aria-label="Cart"><x-icon name="cart" />@if ($cartCount)<span class="cart-count">{{ $cartCount }}</span>@endif</a>
         <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><x-icon name="menu" /></button>
@@ -135,7 +137,7 @@
 
             <div class="footer-grid">
                 <div class="footer-about">
-                    <a href="{{ url('/') }}" class="brand"><span class="brand-mark"><x-icon name="logo" /></span><span>{{ $siteName }}<small>Software &amp; Services</small></span></a>
+                    <a href="{{ url('/') }}" class="brand"><x-brand-mark /><span class="brand-text">{{ brand_name() }}<small>Software &amp; Services</small></span></a>
                     <p>{{ setting('tagline') }}. Transparent prices, secure online payments and real people to help you.</p>
                     <div class="footer-contact">
                         @if (setting('support_email'))<a href="mailto:{{ setting('support_email') }}"><span><x-icon name="mail" /></span> {{ setting('support_email') }}</a>@endif

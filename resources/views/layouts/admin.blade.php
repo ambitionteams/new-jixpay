@@ -29,14 +29,16 @@
     <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet"></noscript>
     <link rel="stylesheet" href="{{ asset('css/site.css') }}?v={{ filemtime(public_path('css/site.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}?v={{ filemtime(public_path('css/admin.css')) }}">
 </head>
 <body class="admin">
 <div class="admin-shell">
     <aside class="sidebar" id="sidebar">
-        <a href="{{ admin_url() }}" class="brand"><span class="brand-mark"><x-icon name="logo" /></span><span>{{ setting('site_name') }}<small>Admin panel</small></span></a>
+        <a href="{{ admin_url() }}" class="brand"><x-brand-mark class="brand-mark on-dark" /><span class="brand-text">{{ brand_name() }}<small>Admin panel</small></span></a>
         @foreach ($nav as [$label, $links])
             <div class="side-label">{{ $label }}</div>
             @foreach ($links as [$href, $icon, $text, $count, $pattern])

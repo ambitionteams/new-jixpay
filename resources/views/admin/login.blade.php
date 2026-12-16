@@ -13,8 +13,8 @@
 <body class="admin-login">
     <div class="console">
         <div class="console-brand">
-            <span class="brand-mark"><x-icon name="logo" /></span>
-            <div><strong>{{ setting('site_name') }}</strong><small>Admin console</small></div>
+            <x-brand-mark class="brand-mark on-dark" />
+            <div><strong>{{ brand_name() }}</strong><small>Admin console</small></div>
         </div>
         <div class="console-card">
             <span class="console-lock"><x-icon name="shield" /></span>

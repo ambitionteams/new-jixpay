@@ -42,7 +42,7 @@ class Plan extends Model
             return ['one_time'];
         }
 
-        return $this->yearly_price_inr !== null && $this->yearly_price_usd !== null ? ['monthly', 'yearly'] : ['monthly'];
+        return $this->rawPrice('yearly_price_inr') !== null && $this->rawPrice('yearly_price_usd') !== null ? ['monthly', 'yearly'] : ['monthly'];
     }
 
     /** Server-side price lookup: never trust a price sent by the browser. */
@@ -52,18 +52,29 @@ class Plan extends Model
             return null;
         }
         $field = ($cycle === 'yearly' ? 'yearly_price_' : 'price_').strtolower($currency);
-        $value = $this->{$field} ?? null;
 
-        return $value === null ? null : (float) $value;
+        return $this->rawPrice($field);
+    }
+
+    /**
+     * A price column as float, read from the raw attribute. Going through the decimal:2 cast
+     * (BigDecimal) on every read made each pricing card several ms slower; the value is the same.
+     */
+    private function rawPrice(string $field): ?float
+    {
+        $value = $this->getAttributes()[$field] ?? null;
+
+        return $value === null || $value === '' ? null : (float) $value;
     }
 
     /** Yearly saving in percent compared with paying monthly for 12 months. */
     public function yearlySaving(): ?int
     {
-        if (! in_array('yearly', $this->cycles(), true) || (float) $this->price_inr <= 0) {
+        $monthly = (float) $this->rawPrice('price_inr');
+        if ($monthly <= 0 || ! in_array('yearly', $this->cycles(), true)) {
             return null;
         }
 
-        return (int) round(100 - ((float) $this->yearly_price_inr / ((float) $this->price_inr * 12)) * 100);
+        return (int) round(100 - ((float) $this->rawPrice('yearly_price_inr') / ($monthly * 12)) * 100);
     }
 }

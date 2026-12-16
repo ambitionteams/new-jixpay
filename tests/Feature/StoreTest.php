@@ -383,6 +383,7 @@ class StoreTest extends TestCase
     {
         $base = ['name' => 'Raj Kumar', 'email' => 'raj@biz.example', 'phone' => '9811111111', 'password' => 'Secret1234', 'password_confirmation' => 'Secret1234', 'terms' => '1'];
         $this->post('/register', $base + ['account_type' => 'business', 'company' => ''])->assertSessionHasErrors('company');
+        $this->post('/register', $base + ['account_type' => 'business', 'company' => 'Raj Traders', 'gstin' => ''])->assertSessionHasErrors('gstin'); // GSTIN is mandatory for business
         $this->post('/register', $base + ['account_type' => 'business', 'company' => 'Raj Traders', 'gstin' => 'BADGST'])->assertSessionHasErrors('gstin');
         $this->registerAndVerify($base + ['account_type' => 'business', 'company' => 'Raj Traders', 'gstin' => '27aapfu0939f1zv'])->assertRedirect('/dashboard');
         $user = User::where('email', 'raj@biz.example')->first();

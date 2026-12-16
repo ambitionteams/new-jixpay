@@ -177,12 +177,13 @@ class AuthController extends Controller
             'email' => 'required|email|max:190|unique:users,email',
             'phone' => 'required|string|min:8|max:30',
             'company' => [Rule::requiredIf($business), 'nullable', 'string', 'max:150'],
-            'gstin' => ['nullable', 'string', 'size:15', 'regex:'.self::GSTIN],
+            'gstin' => [Rule::requiredIf($business), 'nullable', 'string', 'size:15', 'regex:'.self::GSTIN],
             'password' => ['required', 'confirmed', Password::min(8)->letters()->numbers()],
             'terms' => 'accepted',
         ], [
             'company.required' => 'Please enter your registered business name.',
-            'gstin.regex' => 'Enter a valid 15-character GSTIN (e.g. 22AAAAA0000A1Z5), or leave it blank if not GST-registered.',
+            'gstin.required' => 'GSTIN is required for a business account. Not GST-registered? Choose a Personal account.',
+            'gstin.regex' => 'Enter a valid 15-character GSTIN (e.g. 22AAAAA0000A1Z5).',
             'gstin.size' => 'A GSTIN has exactly 15 characters.',
             'terms.accepted' => 'Please accept the Terms & Conditions and Privacy Policy.',
         ]);

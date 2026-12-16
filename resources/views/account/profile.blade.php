@@ -32,8 +32,8 @@
             <div class="biz-only business-box mt-1">
                 <div class="business-head"><x-icon name="building" /> Business details</div>
                 <div class="form-grid">
-                    <div class="field"><label for="company">Registered business name</label><input id="company" name="company" class="input @error('company') is-invalid @enderror" value="{{ old('company', $user->company) }}">@error('company')<div class="error">{{ $message }}</div>@enderror</div>
-                    <div class="field"><label for="gstin">GSTIN <span class="opt">(optional)</span></label><input id="gstin" name="gstin" class="input @error('gstin') is-invalid @enderror" value="{{ old('gstin', $user->gstin) }}" maxlength="15" style="text-transform:uppercase">@error('gstin')<div class="error">{{ $message }}</div>@enderror</div>
+                    <div class="field"><label for="company">Registered business name</label><input id="company" name="company" data-biz-required class="input @error('company') is-invalid @enderror" value="{{ old('company', $user->company) }}">@error('company')<div class="error">{{ $message }}</div>@enderror</div>
+                    <div class="field"><label for="gstin">GSTIN <span class="req">*</span></label><input id="gstin" name="gstin" data-biz-required pattern="[0-9]{2}[A-Za-z]{5}[0-9]{4}[A-Za-z][1-9A-Za-z][Zz][0-9A-Za-z]" title="15-character GSTIN, e.g. 22AAAAA0000A1Z5" class="input @error('gstin') is-invalid @enderror" value="{{ old('gstin', $user->gstin) }}" maxlength="15" style="text-transform:uppercase">@error('gstin')<div class="error">{{ $message }}</div>@enderror</div>
                 </div>
             </div>
             <div class="form-actions"><button class="btn btn-primary" type="submit">Save changes</button><span class="small muted">To change your login email, <a href="{{ url('/support') }}">contact support</a>. Passwords are changed in <a href="{{ url('/settings') }}">Settings</a>.</span></div>

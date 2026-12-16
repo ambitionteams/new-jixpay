@@ -146,8 +146,8 @@ class AccountController extends Controller
             'name' => 'required|string|max:120',
             'phone' => 'required|string|max:30',
             'company' => [\Illuminate\Validation\Rule::requiredIf($business), 'nullable', 'string', 'max:150'],
-            'gstin' => ['nullable', 'string', 'size:15', 'regex:'.AuthController::GSTIN],
-        ], ['gstin.regex' => 'Enter a valid 15-character GSTIN or leave it blank.', 'company.required' => 'Please enter your registered business name.']);
+            'gstin' => [\Illuminate\Validation\Rule::requiredIf($business), 'nullable', 'string', 'size:15', 'regex:'.AuthController::GSTIN],
+        ], ['gstin.required' => 'GSTIN is required for a business account. Not GST-registered? Choose Personal.', 'gstin.regex' => 'Enter a valid 15-character GSTIN (e.g. 22AAAAA0000A1Z5).', 'company.required' => 'Please enter your registered business name.']);
         if (! $business) {
             $data['company'] = $data['gstin'] = null;
         }

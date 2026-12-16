@@ -4,9 +4,6 @@
 @php $base = $purpose === 'verify' ? '/verify-email' : '/two-factor'; @endphp
 @section('content')
 <section class="auth">
-    @include('auth._art', $purpose === 'verify'
-        ? ['eyebrow' => 'One last step', 'heading' => 'Confirm your email so we can send invoices and service updates to the right inbox.', 'points' => ['Protects your account from fake sign-ups', 'Code expires in 10 minutes', 'Only needed once']]
-        : ['eyebrow' => 'Two-step sign-in', 'heading' => 'An extra code keeps your account safe even if your password leaks.', 'points' => ['A new code is emailed at every sign-in', 'Codes expire in 10 minutes', 'Turn it on or off in Settings → Security']])
     <div class="auth-form">
         <div class="auth-card">
             <div class="card">

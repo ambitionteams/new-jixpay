@@ -3,7 +3,6 @@
 @section('noindex', '1')
 @section('content')
 <section class="auth">
-    @include('auth._art', ['eyebrow' => 'Customer account', 'heading' => 'Welcome back! Your plans, orders and invoices are one click away.', 'points' => ['Track orders and service status', 'Download GST invoices any time', 'Renew or upgrade in a few clicks']])
     <div class="auth-form">
         <div class="auth-card">
             <div class="card">

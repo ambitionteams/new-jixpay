@@ -51,3 +51,13 @@ if (! function_exists('admin_url')) {
         return url(admin_path().($path !== '' ? '/'.ltrim($path, '/') : ''));
     }
 }
+
+if (! function_exists('brand_name')) {
+    /** Short brand for the logo lockup: "JixPay Software" → "JixPay" (the tagline line says "Software & Services"). */
+    function brand_name(): string
+    {
+        $name = (string) setting('site_name');
+
+        return trim(preg_replace('/\s+software$/i', '', $name)) ?: $name;
+    }
+}

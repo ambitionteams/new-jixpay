@@ -37,6 +37,52 @@
     });
   });
 
+  // Pricing slider: arrows appear only when more plans are off-screen
+  document.querySelectorAll('[data-slider]').forEach(function (slider) {
+    var track = slider.querySelector('[data-slider-track]');
+    var prev = slider.querySelector('[data-slide="-1"]');
+    var next = slider.querySelector('[data-slide="1"]');
+    if (!track) return;
+    // data-slider-disable: keep both arrows visible and fade the inactive one (instead of hiding it)
+    var disableMode = slider.hasAttribute('data-slider-disable');
+    var setState = function (btn, off) {
+      if (!btn) return;
+      if (disableMode) btn.disabled = off; else btn.hidden = off;
+    };
+    var update = function () {
+      var max = track.scrollWidth - track.clientWidth;
+      slider.classList.toggle('no-overflow', max <= 4);
+      setState(prev, track.scrollLeft <= 4);
+      setState(next, track.scrollLeft >= max - 4);
+    };
+    var step = function (dir) {
+      var card = track.firstElementChild;
+      var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      track.scrollBy({ left: dir * (card ? card.getBoundingClientRect().width + gap : track.clientWidth * 0.8), behavior: 'smooth' });
+    };
+    [prev, next].forEach(function (btn) {
+      if (btn) btn.addEventListener('click', function () { step(parseInt(btn.getAttribute('data-slide'), 10)); });
+    });
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    if ('ResizeObserver' in window) new ResizeObserver(update).observe(track); // re-check when its tab is shown
+    update();
+  });
+
+  // Account type: business name + GSTIN become required only while "Business" is selected
+  document.querySelectorAll('input[name="account_type"]').forEach(function (radio) {
+    var form = radio.form;
+    if (!form || form.hasAttribute('data-biz-bound')) return;
+    form.setAttribute('data-biz-bound', '1');
+    var sync = function () {
+      var picked = form.querySelector('input[name="account_type"]:checked');
+      var biz = picked && picked.value === 'business';
+      form.querySelectorAll('[data-biz-required]').forEach(function (el) { el.required = biz; });
+    };
+    form.querySelectorAll('input[name="account_type"]').forEach(function (r) { r.addEventListener('change', sync); });
+    sync();
+  });
+
   // Monthly / yearly toggle
   document.querySelectorAll('[data-cycle-toggle]').forEach(function (sw) {
     sw.addEventListener('click', function () {

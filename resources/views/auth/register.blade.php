@@ -4,7 +4,6 @@
 @php $type = old('account_type', request('type') === 'business' ? 'business' : 'personal'); @endphp
 @section('content')
 <section class="auth">
-    @include('auth._art', ['eyebrow' => 'Free account', 'heading' => 'Create an account to buy plans and manage GST invoices.', 'points' => ['Personal or business account', 'GSTIN printed on every invoice for businesses', 'No auto-debit — renew when you choose', 'Onboarding within one business day']])
     <div class="auth-form">
         <div class="auth-card" style="width:min(560px,100%)">
             <div class="card">
@@ -25,8 +24,8 @@
                     <div class="biz-only full business-box">
                         <div class="business-head"><x-icon name="building" /> Business details</div>
                         <div class="form-grid">
-                            <div class="field full"><label for="company">Registered business name</label><input id="company" name="company" value="{{ old('company') }}" class="input @error('company') is-invalid @enderror" autocomplete="organization" placeholder="As per GST / PAN registration">@error('company')<div class="error">{{ $message }}</div>@enderror</div>
-                            <div class="field full"><label for="gstin">GSTIN <span class="opt">(leave blank if not GST-registered)</span></label><input id="gstin" name="gstin" value="{{ old('gstin') }}" class="input @error('gstin') is-invalid @enderror" maxlength="15" style="text-transform:uppercase" placeholder="22AAAAA0000A1Z5">@error('gstin')<div class="error">{{ $message }}</div>@enderror<div class="hint">Your GSTIN will be printed on tax invoices so you can claim input tax credit.</div></div>
+                            <div class="field full"><label for="company">Registered business name</label><input id="company" name="company" data-biz-required value="{{ old('company') }}" class="input @error('company') is-invalid @enderror" autocomplete="organization" placeholder="As per GST / PAN registration">@error('company')<div class="error">{{ $message }}</div>@enderror</div>
+                            <div class="field full"><label for="gstin">GSTIN <span class="req">*</span></label><input id="gstin" name="gstin" data-biz-required pattern="[0-9]{2}[A-Za-z]{5}[0-9]{4}[A-Za-z][1-9A-Za-z][Zz][0-9A-Za-z]" title="15-character GSTIN, e.g. 22AAAAA0000A1Z5" value="{{ old('gstin') }}" class="input @error('gstin') is-invalid @enderror" maxlength="15" style="text-transform:uppercase" placeholder="22AAAAA0000A1Z5">@error('gstin')<div class="error">{{ $message }}</div>@enderror<div class="hint">Required for business accounts — printed on every tax invoice so you can claim input tax credit. Not GST-registered? Choose <strong>Personal</strong>.</div></div>
                         </div>
                     </div>
                     <div class="field"><label for="password">Password</label><div class="input-icon"><x-icon name="lock" /><input id="password" type="password" name="password" class="input @error('password') is-invalid @enderror" required autocomplete="new-password"><button type="button" class="pw-toggle" data-pw-toggle aria-label="Show password"><x-icon name="eye" /></button></div>@error('password')<div class="error">{{ $message }}</div>@enderror</div>
