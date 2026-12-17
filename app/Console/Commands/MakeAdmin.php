@@ -29,6 +29,8 @@ class MakeAdmin extends Command
         $user->name = $user->name ?: $this->option('name');
         $user->password = $password;
         $user->is_admin = true;
+        // Created from the server shell, so the address is trusted: no emailed code is needed to sign in.
+        $user->email_verified_at ??= now();
         $user->save();
         $this->info("Administrator ready: $email — sign in at ".admin_url('login')."");
 

@@ -79,7 +79,9 @@ class AuthController extends Controller
 
     public static function verificationRequired(): bool
     {
-        return setting('require_email_verification', '1') === '1';
+        // Without a real mail server (SMTP not saved in Admin → Settings and MAIL_MAILER=log) no code can arrive,
+        // so asking for one would lock everyone out, the administrator included.
+        return setting('require_email_verification', '1') === '1' && config('mail.default') !== 'log';
     }
 
     private function challenge(Request $request, User $user, string $purpose, bool $remember, bool $admin)
