@@ -114,7 +114,10 @@ class Settings
     {
         config(['app.name' => $this->get('site_name', config('app.name'))]);
         $fromName = $this->get('mail_from_name') ?: $this->get('site_name', config('mail.from.name'));
-        $fromAddress = $this->get('mail_from_address') ?: $this->get('support_email') ?: config('mail.from.address');
+        // Hosts usually reject mail "from" an address other than the mailbox that logs in, so that is the default.
+        $username = (string) $this->get('mail_username');
+        $smtpFrom = $this->mailConfigured() && filter_var($username, FILTER_VALIDATE_EMAIL) ? $username : '';
+        $fromAddress = $this->get('mail_from_address') ?: $smtpFrom ?: $this->get('support_email') ?: config('mail.from.address');
         config(['mail.from.name' => $fromName, 'mail.from.address' => $fromAddress]);
 
         if (! $this->mailConfigured()) {

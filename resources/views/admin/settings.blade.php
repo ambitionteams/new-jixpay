@@ -77,7 +77,7 @@
         <div class="form-section" id="email">
             <div>
                 <h3>Email (SMTP)</h3>
-                <p>All emails go out from this mailbox: password-reset links, welcome emails, payment receipts and enquiry replies.</p>
+                <p>All emails go out from this mailbox: sign-up codes, password-reset codes, welcome emails, payment receipts and enquiry replies.</p>
                 <p class="hint">On cPanel: <b>Email Accounts</b> → create <span class="code">support@your-domain</span> → <b>Connect Devices</b> shows the server and port. Usually the host is <span class="code">mail.your-domain</span>, port 465 with SSL.</p>
                 <p class="hint">Status: @if ($mailReady)<b style="color:#0b6e47">Connected to {{ $s['mail_host'] }}</b>@else<b style="color:#8a5a00">Not set up yet</b>@endif</p>
             </div>
@@ -93,6 +93,11 @@
                 <div class="field full"><label for="mail_password">SMTP password</label><input id="mail_password" type="password" name="mail_password" class="input" autocomplete="new-password" placeholder="{{ $s['mail_password'] ? '•••••••• saved — leave blank to keep' : 'Mailbox password' }}"><div class="hint">Stored encrypted.</div></div>
                 {!! $field('mail_from_address', '“From” email address', 'Leave blank to use the SMTP username / support email', 'email', 'support@your-domain.com') !!}
                 {!! $field('mail_from_name', '“From” name', 'Leave blank to use the brand name', 'text', $s['site_name']) !!}
+                <div class="field full smtp-test">
+                    <button class="btn btn-outline" type="submit" name="send_test" value="1"><x-icon name="mail" /> Save &amp; send test email</button>
+                    <span class="hint">Saves these settings and sends a hello email to {{ auth()->user()->email }}.</span>
+                    @error('smtp_test')<div class="alert alert-error" style="margin-top:.75rem"><x-icon name="info" /> <span>{{ $message }}</span></div>@enderror
+                </div>
                 <label class="switch-row full"><div><strong>Email me new payments and enquiries</strong><span>Alerts go to the support email in Business details</span></div><input type="checkbox" class="toggle-input" name="mail_admin_alerts" value="1" @checked(old('mail_admin_alerts', $s['mail_admin_alerts']) == '1')></label>
             </div>
         </div>

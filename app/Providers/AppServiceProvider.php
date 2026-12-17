@@ -2,9 +2,7 @@
 
 namespace App\Providers;
 
-use App\Support\Notify;
 use App\Support\Settings;
-use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\URL;
@@ -25,7 +23,6 @@ class AppServiceProvider extends ServiceProvider
             URL::forceScheme('https');
         }
         $this->app->make(Settings::class)->applyMailConfig();
-        ResetPassword::toMailUsing(fn ($user, string $token) => Notify::passwordReset($user, $token));
 
         // Speed: compile simple <x-icon name="x" [class="y"] /> and <x-icon :name="$expr" /> tags into a direct
         // Icons::svg() call instead of a full Blade component per icon (home/pricing render 200+ icons).

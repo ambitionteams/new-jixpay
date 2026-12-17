@@ -324,14 +324,8 @@ class StoreTest extends TestCase
         \Illuminate\Support\Facades\Mail::assertSent(\App\Mail\Notice::class, fn ($m) => $m->hasTo('support@jixpay.example') && $m->hasReplyTo('ravi@example.com'));
         \Illuminate\Support\Facades\Mail::assertSent(\App\Mail\Notice::class, fn ($m) => $m->hasTo('ravi@example.com'));
 
-        \Illuminate\Support\Facades\Notification::fake();
-        $this->post('/forgot-password', ['email' => 'neha@example.com'])->assertSessionHas('status');
-        $neha = User::where('email', 'neha@example.com')->first();
-        \Illuminate\Support\Facades\Notification::assertSentTo($neha, \Illuminate\Auth\Notifications\ResetPassword::class, function ($n) use ($neha) {
-            $mail = $n->toMail($neha);
-
-            return $mail instanceof \App\Mail\Notice && $mail->hasTo('neha@example.com') && str_contains((string) $mail->actionUrl, '/reset-password/'.$n->token);
-        });
+        $this->post('/forgot-password', ['email' => 'neha@example.com'])->assertRedirect('/reset-password');
+        \Illuminate\Support\Facades\Mail::assertSent(\App\Mail\Notice::class, fn ($m) => $m->hasTo('neha@example.com') && str_contains($m->subjectLine, 'password reset code') && strlen((string) $m->code) === 6);
         $html = (new \App\Mail\Notice('Subject', 'Heading', ['Line'], ['Order' => 'JX1'], 'Open', 'https://example.com'))->render();
         $this->assertStringContainsString('JixPay Software', $html);
     }
@@ -357,26 +351,44 @@ class StoreTest extends TestCase
         $this->assertGuest();
     }
 
-    public function test_forgot_password_sends_link_and_resets_password(): void
+    public function test_forgot_password_sends_code_and_resets_password(): void
     {
-        \Illuminate\Support\Facades\Notification::fake();
-        $user = $this->customer();
+        \Illuminate\Support\Facades\Mail::fake();
+        $this->customer();
         $this->get('/login')->assertSee('Forgot password?');
         $this->get('/forgot-password')->assertOk();
-        $this->post('/forgot-password', ['email' => 'asha@example.com'])->assertSessionHas('status');
-        $this->post('/forgot-password', ['email' => 'nobody@example.com'])->assertSessionHas('status'); // no account enumeration
+        $this->get('/reset-password')->assertRedirect('/forgot-password');
 
-        $token = null;
-        \Illuminate\Support\Facades\Notification::assertSentTo($user, \Illuminate\Auth\Notifications\ResetPassword::class, function ($n) use (&$token) {
-            $token = $n->token;
+        // Unknown emails get the same screen, so accounts cannot be probed, and no code works for them.
+        $this->post('/forgot-password', ['email' => 'nobody@example.com'])->assertRedirect('/reset-password');
+        $this->get('/reset-password')->assertOk()->assertSee('6-digit code');
+        $this->post('/reset-password', ['code' => '123456', 'password' => 'NewPass2026', 'password_confirmation' => 'NewPass2026'])->assertSessionHasErrors('code');
 
-            return true;
-        });
-        $this->get('/reset-password/'.$token.'?email=asha@example.com')->assertOk();
-        $this->post('/reset-password', ['token' => $token, 'email' => 'asha@example.com', 'password' => 'NewPass2026', 'password_confirmation' => 'NewPass2026'])->assertRedirect('/login');
+        $this->post('/forgot-password', ['email' => 'asha@example.com'])->assertRedirect('/reset-password');
+        $code = $this->lastCode('asha@example.com');
+        $this->post('/reset-password', ['code' => '000000', 'password' => 'NewPass2026', 'password_confirmation' => 'NewPass2026'])->assertSessionHasErrors('code');
+        $this->post('/reset-password', ['code' => $code, 'password' => 'NewPass2026', 'password_confirmation' => 'NewPass2026'])->assertRedirect('/login');
         $this->post('/login', ['email' => 'asha@example.com', 'password' => 'NewPass2026'])->assertRedirect('/dashboard');
         $this->post('/logout');
-        $this->post('/reset-password', ['token' => $token, 'email' => 'asha@example.com', 'password' => 'Again2026x', 'password_confirmation' => 'Again2026x'])->assertSessionHasErrors('email');
+
+        // A used code cannot be replayed.
+        $this->travel(2)->minutes();
+        $this->post('/forgot-password', ['email' => 'asha@example.com'])->assertRedirect('/reset-password');
+        $this->post('/reset-password', ['code' => $code, 'password' => 'Again2026x', 'password_confirmation' => 'Again2026x'])->assertSessionHasErrors('code');
+    }
+
+    public function test_admin_can_save_smtp_and_get_a_hello_email(): void
+    {
+        \Illuminate\Support\Facades\Mail::fake();
+        $admin = $this->admin();
+        $form = ['site_name' => 'JixPay Software', 'default_currency' => 'INR', 'tax_rate_inr' => 18, 'tax_rate_usd' => 0, 'tax_label' => 'GST',
+            'stripe_mode' => 'test', 'cashfree_mode' => 'sandbox', 'razorpay_mode' => 'test',
+            'mail_host' => 'mail.jixpay.example', 'mail_port' => 465, 'mail_encryption' => 'ssl', 'mail_username' => 'support@jixpay.example', 'mail_password' => 'MailPass#1'];
+
+        $this->actingAs($admin)->put(admin_url('settings'), $form + ['send_test' => '1'])->assertSessionHas('status');
+        \Illuminate\Support\Facades\Mail::assertSent(\App\Mail\Notice::class, fn ($m) => $m->hasTo('admin@example.com') && str_starts_with($m->subjectLine, 'Hello'));
+        // With no "From" address saved, mail goes out from the SMTP mailbox itself.
+        $this->assertSame('support@jixpay.example', config('mail.from.address'));
     }
 
     public function test_business_registration_requires_company_and_valid_gstin(): void

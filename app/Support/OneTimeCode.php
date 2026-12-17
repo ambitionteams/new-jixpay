@@ -42,15 +42,17 @@ class OneTimeCode
             'otp_attempts' => 0,
         ])->save();
 
-        $verify = $purpose === 'verify';
+        [$kind, $heading, $intro, $ignore] = match ($purpose) {
+            'verify' => ['verification', 'Verify your email address', 'enter this code to verify your email and activate your account:', '.'],
+            'reset' => ['password reset', 'Reset your password', 'enter this code to set a new password for your account:', '; your password will not change.'],
+            default => ['sign-in', 'Your sign-in code', 'someone (hopefully you) is signing in to your account. Enter this code to continue:', ' — but consider changing your password.'],
+        };
         Mailer::send($user->email, new Notice(
-            subjectLine: $code.' is your '.setting('site_name').' '.($verify ? 'verification' : 'sign-in').' code',
-            heading: $verify ? 'Verify your email address' : 'Your sign-in code',
+            subjectLine: $code.' is your '.setting('site_name').' '.$kind.' code',
+            heading: $heading,
             lines: [
-                $verify
-                    ? 'Hi '.$user->name.', enter this code to verify your email and activate your account:'
-                    : 'Hi '.$user->name.', someone (hopefully you) is signing in to your account. Enter this code to continue:',
-                'The code expires in '.self::TTL_MINUTES.' minutes. If you did not request it, you can ignore this email'.($verify ? '.' : ' — but consider changing your password.'),
+                'Hi '.$user->name.', '.$intro,
+                'The code expires in '.self::TTL_MINUTES.' minutes. If you did not request it, you can ignore this email'.$ignore,
             ],
             replyToAddress: setting('support_email') ?: null,
             code: $code,

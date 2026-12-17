@@ -99,18 +99,4 @@ class Notify
             replyToAddress: setting('support_email') ?: null,
         ));
     }
-
-    public static function passwordReset(User $user, string $token): Notice
-    {
-        return (new Notice(
-            subjectLine: 'Reset your '.setting('site_name').' password',
-            heading: 'Reset your password',
-            lines: [
-                'We received a request to reset the password for '.$user->email.'.',
-                'This link expires in '.config('auth.passwords.users.expire', 60).' minutes. If you did not ask for it, you can ignore this email; your password will not change.',
-            ],
-            actionText: 'Set a new password',
-            actionUrl: url(route('password.reset', ['token' => $token, 'email' => $user->email], false)),
-        ))->to($user->email);
-    }
 }

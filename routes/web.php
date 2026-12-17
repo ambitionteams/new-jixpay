@@ -38,8 +38,9 @@ Route::middleware('guest')->group(function () {
     Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:6,1');
     Route::get('/forgot-password', [PasswordResetController::class, 'request'])->name('password.request');
     Route::post('/forgot-password', [PasswordResetController::class, 'email'])->middleware('throttle:5,1')->name('password.email');
-    Route::get('/reset-password/{token}', [PasswordResetController::class, 'edit'])->name('password.reset');
-    Route::post('/reset-password', [PasswordResetController::class, 'update'])->middleware('throttle:6,1')->name('password.update');
+    Route::get('/reset-password', [PasswordResetController::class, 'edit'])->name('password.reset');
+    Route::post('/reset-password', [PasswordResetController::class, 'update'])->middleware('throttle:10,1')->name('password.update');
+    Route::post('/reset-password/resend', [PasswordResetController::class, 'resend'])->middleware('throttle:4,1');
     // Administrator sign-in lives on its own secret path (ADMIN_PATH)
     // Email verification and 2-step sign-in codes (the user is not signed in yet)
     Route::get('/verify-email', [AuthController::class, 'showCode']);

@@ -91,30 +91,45 @@ class SettingController extends Controller
         }
         $settings->set($data);
 
+        if ($request->boolean('send_test')) {
+            // Use the values just saved, not the ones this request booted with.
+            $settings->applyMailConfig();
+            Mail::purge();
+
+            return $this->sendTest((string) $request->user()->email, 'smtp_test');
+        }
+
         return back()->with('status', 'Settings saved.');
     }
 
     public function testMail(Request $request)
     {
         $to = $request->validate(['test_email' => 'required|email|max:190'])['test_email'];
+
+        return $this->sendTest($to, 'test_email');
+    }
+
+    /** Sends a short "hello" through the configured mailbox and reports exactly what happened. */
+    private function sendTest(string $to, string $errorKey)
+    {
+        if (config('mail.default') !== 'smtp') {
+            return back()->withErrors([$errorKey => 'SMTP is not set up yet: fill in host, username and password in the Email (SMTP) section, then try again.']);
+        }
         try {
             Mail::to($to)->send(new Notice(
-                subjectLine: 'Test email from '.setting('site_name'),
-                heading: 'Your email settings work',
-                lines: ['This test was sent from the admin console at '.now()->format('d M Y, h:i A').'. Password-reset links, payment receipts and enquiry alerts are sent the same way.'],
+                subjectLine: 'Hello from '.setting('site_name').' — test email',
+                heading: 'Hello! Your email settings work',
+                lines: ['This test was sent from the admin console at '.now()->format('d M Y, h:i A').'. Sign-up codes, password-reset codes, payment receipts and enquiry replies are sent the same way.'],
                 rows: [
                     'From' => config('mail.from.name').' <'.config('mail.from.address').'>',
-                    'Mail server' => config('mail.default') === 'smtp' ? config('mail.mailers.smtp.host').':'.config('mail.mailers.smtp.port') : config('mail.default'),
+                    'Mail server' => config('mail.mailers.smtp.host').':'.config('mail.mailers.smtp.port'),
                 ],
             ));
         } catch (Throwable $e) {
-            return back()->withErrors(['test_email' => 'Sending failed: '.Str::limit($e->getMessage(), 300)]);
-        }
-        if (config('mail.default') !== 'smtp') {
-            return back()->with('warning', 'SMTP is not set up yet, so the test email was only written to storage/logs/laravel.log. Fill in and save the Email (SMTP) section first.');
+            return back()->withErrors([$errorKey => 'Settings saved, but the test email failed: '.Str::limit($e->getMessage(), 300)]);
         }
 
-        return back()->with('status', 'Test email sent to '.$to.'. Check the inbox and the spam folder.');
+        return back()->with('status', 'Connected. A hello email was sent to '.$to.' — check the inbox and the spam folder.');
     }
 
     public function password(Request $request)
