@@ -7,6 +7,7 @@ use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\PasswordResetController;
 use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\PaymentLinkController;
 use App\Http\Controllers\SiteController;
 use App\Http\Controllers\WalletController;
 use Illuminate\Support\Facades\Route;
@@ -84,6 +85,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/payments/cashfree/return', [PaymentController::class, 'cashfreeReturn']);
     Route::post('/payments/razorpay/verify', [PaymentController::class, 'razorpayVerify'])->middleware('throttle:20,1');
 });
+
+// Public payment links from the old site: /go (any amount) and /lite, /plus … /cosmos (fixed plans)
+Route::get('/go', [PaymentLinkController::class, 'go']);
+Route::get('/{plan}', [PaymentLinkController::class, 'showPlan'])
+    ->whereIn('plan', array_keys(PaymentLinkController::PLANS));
+Route::post('/payment/create-order', [PaymentLinkController::class, 'createOrder'])->middleware('throttle:20,1');
 
 // Payment webhooks (signature-verified, CSRF-exempt in bootstrap/app.php)
 Route::post('/webhooks/stripe', [PaymentController::class, 'stripeWebhook']);

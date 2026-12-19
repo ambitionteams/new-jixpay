@@ -51,6 +51,22 @@ class RazorpayGateway
         return $response->json();
     }
 
+    /** Creates a Razorpay order for a plain INR amount (the public /go and plan payment links). */
+    public function createAmountOrder(int $paise, string $receipt, array $notes = []): array
+    {
+        $response = $this->client()->post('/orders', [
+            'amount' => $paise,
+            'currency' => 'INR',
+            'receipt' => mb_substr($receipt, 0, 40),
+            'notes' => (object) $notes,
+        ]);
+        if (! $response->successful() || ! $response->json('id')) {
+            throw new RuntimeException('Razorpay: '.($response->json('error.description') ?? 'unable to start checkout'));
+        }
+
+        return $response->json();
+    }
+
     public function fetchPayment(string $paymentId): array
     {
         $response = $this->client()->get('/payments/'.rawurlencode($paymentId));
